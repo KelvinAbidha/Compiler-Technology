@@ -1,15 +1,37 @@
-# assignment1_2: Recognize “abc”
+# Assignment 1.2: Recognize "abc" (Flex Lexical Analyzer)
+
+A simple **Flex** lexical analyzer that scans standard input, converts every exact occurrence of the lowercase substring `"abc"` to uppercase `"ABC"`, and echoes all other characters unchanged.
+
+---
 
 ## How It Works
-### Definitions Section  
-    (%{ ... %}). Includes the standard C input/output header (stdio.h) so printf() can be used.
-### Rules Section (%% ... %%)  
-	"abc" { printf("ABC"); } — Matches the exact string "abc" and outputs "ABC".
-	.|\n { ECHO; } — Matches any single character (.) or a newline (\n) and copies it straight to the output using the built-in ECHO macro.
-### Subroutines Section
-	main() starts the lexical analyzer by calling yylex().
-	yywrap() returns 1 to tell the scanner to stop when it reaches the end of the input (EOF).
 
+A Flex specification file (`.l`) is divided into three sections separated by `%%`:
+
+1. **Definitions Section (`%{ ... %}`)**  
+   Includes the standard C I/O header (`<stdio.h>`) so `printf()` is available inside action blocks.
+
+2. **Rules Section (`%% ... %%`)**  
+   Defines pattern–action pairs evaluated against the input stream:
+
+| Pattern | Action | Description |
+| :--- | :--- | :--- |
+| `"abc"` | `{ printf("ABC"); }` | Matches the exact string `"abc"` and prints `"ABC"`. |
+| `.\|\n` | `{ ECHO; }` | Matches any other single character (`.`) or newline (`\n`) and copies it straight to `stdout` using Flex's built-in `ECHO` macro. |
+
+3. **User Subroutines Section**  
+   * `main()` — Entry point that invokes `yylex()` to start scanning input.
+   * `yywrap()` — Returns `1` to signal that there is no further input to scan upon reaching `EOF`.
+
+---
+
+## Prerequisites
+
+Make sure **Flex** and a **C compiler** (e.g., `gcc` or `cc`) are installed:
+
+```bash
+flex --version
+cc --version
 
 ## Compile and Run
 
